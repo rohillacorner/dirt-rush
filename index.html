@@ -7,56 +7,15 @@
 <title>Dirt Rush</title>
 <meta name="description" content="Dirt Rush: 3D bike, car, bus and monster truck racing across forest, desert, snow, lava and space, with upgrades, missions and an online top 5.">
 <meta name="theme-color" content="#0b0f14">
+<meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dirt Rush">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dirt Rush">
 <meta property="og:description" content="3D stunt racing: upgrade, unlock vehicles, beat the online top 5.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"%3E%0A  %3Crect width="512" height="512" rx="96" fill="%230b0f14"/%3E%0A  %3Ccircle cx="150" cy="352" r="70" fill="none" stroke="%23ffb300" stroke-width="26"/%3E%0A  %3Ccircle cx="362" cy="352" r="70" fill="none" stroke="%23ffb300" stroke-width="26"/%3E%0A  %3Cpath d="M150 352 L230 250 L320 250 L362 352 M230 250 L270 352 L150 352" fill="none" stroke="%23ff7043" stroke-width="22" stroke-linejoin="round"/%3E%0A  %3Ccircle cx="330" cy="200" r="34" fill="%23ffb300"/%3E%0A%3C/svg%3E" type="image/svg+xml">
-<style>
-  #fatal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(5,7,10,.92);font-family:system-ui,sans-serif;color:#fff;padding:24px;box-sizing:border-box;text-align:center}
-  #fatal .box{max-width:360px}
-  #fatal h2{margin:0 0 8px;color:#ffb300}
-  #fatal button{margin-top:14px;font:800 16px system-ui,sans-serif;padding:12px 24px;border:0;border-radius:12px;background:#ffb300;color:#111;cursor:pointer}
-
-/* phones: scale the interface down so it looks normal on a small screen */
-@media (pointer:coarse){
-  #hud{zoom:.72}
-  #pb{zoom:.8}
-  .gauge{width:84px;height:84px;top:46px}
-  #gSpd{right:10px}
-  #gFuel{right:102px}
-  #gear{width:34px;height:34px;font-size:16px}
-  #snd{width:32px;height:32px;font-size:14px}
-  #status{font-size:12px;top:112px}
-  #toast{font-size:18px}
-  .pedal{width:84px;height:56px;font-size:11px}
-  .pedal.gas{width:100px;height:66px}
-  #touch{padding:0 10px 8px}
-  .card{zoom:.8;padding:16px 20px;max-width:440px}
-  .card h1{font-size:30px!important}
-  #fatal .box{zoom:.85}
-}
-
-/* small phone in landscape: a second, smaller step so the gauges and pedals fit the screen */
-@media (pointer:coarse) and (max-height:500px){
-  #hud{zoom:.6}
-  #hud .stat{font-size:20px!important}
-  .gauge{width:70px!important;height:70px!important;top:40px!important}
-  #gSpd{right:8px!important}
-  #gFuel{right:84px!important}
-  #gear{width:30px;height:30px;font-size:14px;top:8px}
-  #snd{width:28px;height:28px;font-size:12px;top:8px}
-  #pb{width:36px;height:36px;top:8px}
-  #status{top:96px;font-size:11px}
-  .pedal{width:72px;height:48px;font-size:10px;border-radius:14px}
-  .pedal.gas{width:88px;height:56px}
-  #touch{bottom:4px;padding:0 8px 4px}
-}
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"%3E%3Crect width="512" height="512" rx="96" fill="%230b0f14"/%3E%3Ccircle cx="150" cy="352" r="70" fill="none" stroke="%23ffb300" stroke-width="26"/%3E%3Ccircle cx="362" cy="352" r="70" fill="none" stroke="%23ffb300" stroke-width="26"/%3E%3Cpath d="M150 352 L230 250 L320 250 L362 352 M230 250 L270 352 L150 352" fill="none" stroke="%23ff7043" stroke-width="22" stroke-linejoin="round"/%3E%3Ccircle cx="330" cy="200" r="34" fill="%23ffb300"/%3E%3C/svg%3E" type="image/svg+xml">
 <script>/* Three.js r128 (MIT licence), built in so the game works offline */
 /**
  * @license
@@ -132,6 +91,11 @@ button.sm:disabled{background:#3a4450;color:#889;cursor:default}
 #status{position:fixed;top:150px;left:50%;transform:translateX(-50%);font:800 15px system-ui,sans-serif;color:#ff5252;text-shadow:0 2px 8px #000;letter-spacing:1px;z-index:21;pointer-events:none;white-space:nowrap}
 #vig{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 50%,rgba(0,0,0,.55) 100%)}
 canvas:not(#wx):not(#gSpd):not(#gFuel){filter:contrast(1.12) saturate(1.15) brightness(.92)}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);z-index:60;background:rgba(14,18,26,.97);color:#fff;transform:translateX(102%);transition:transform .3s ease;box-sizing:border-box;padding:16px;overflow:auto;box-shadow:-4px 0 24px rgba(0,0,0,.5);font-size:14px;text-align:left;font-family:system-ui,sans-serif}
+#drawer.open{transform:translateX(0)}
+#drawer .dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:18px}
+#drawer .dhead button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#drawer .swatches{max-height:none}
 #gear{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:46;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:rgba(0,0,0,.5);color:#fff;font-size:22px;cursor:pointer;padding:0;line-height:1}
 .gauge{position:fixed;top:58px;width:118px;height:118px;z-index:21;pointer-events:none}
 #gSpd{right:14px}
@@ -151,6 +115,43 @@ canvas:not(#wx):not(#gSpd):not(#gFuel){filter:contrast(1.12) saturate(1.15) brig
 .vb canvas.ico{width:100%;height:auto}
 .vb.on{border-color:#ffb300;background:rgba(255,179,0,.18)}
 .vb:hover{border-color:#ffb300}
+
+/* front end: error card */
+#fatal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(5,7,10,.92);font-family:system-ui,sans-serif;color:#fff;padding:24px;box-sizing:border-box;text-align:center}
+#fatal .box{max-width:360px}
+#fatal h2{margin:0 0 8px;color:#ffb300}
+#fatal button{margin-top:14px;font:800 16px system-ui,sans-serif;padding:12px 24px;border:0;border-radius:12px;background:#ffb300;color:#111;cursor:pointer}
+/* phones: scale the interface to a normal size */
+@media (pointer:coarse){
+  #hud{zoom:.72}
+  #pb{zoom:.8}
+  .gauge{width:84px;height:84px;top:46px}
+  #gSpd{right:10px}
+  #gFuel{right:102px}
+  #gear{width:34px;height:34px;font-size:16px}
+  #snd{width:32px;height:32px;font-size:14px}
+  #status{font-size:12px;top:112px}
+  #toast{font-size:18px}
+  .pedal{width:84px;height:56px;font-size:11px}
+  .pedal.gas{width:100px;height:66px}
+  #touch{padding:0 10px 8px}
+  .card{zoom:.8;padding:16px 20px;max-width:440px}
+  h1{font-size:30px}
+}
+@media (pointer:coarse) and (max-height:500px){
+  #hud{zoom:.6}
+  #hud .stat{font-size:20px!important}
+  .gauge{width:70px!important;height:70px!important;top:40px!important}
+  #gSpd{right:8px!important}
+  #gFuel{right:84px!important}
+  #gear{width:30px;height:30px;font-size:14px;top:8px}
+  #snd{width:28px;height:28px;font-size:12px;top:8px}
+  #pb{width:36px;height:36px;top:8px}
+  #status{top:96px;font-size:11px}
+  .pedal{width:72px;height:48px;font-size:10px;border-radius:14px}
+  .pedal.gas{width:88px;height:56px}
+  #touch{bottom:4px;padding:0 8px 4px}
+}
 </style>
 </head>
 <body>
@@ -176,6 +177,10 @@ canvas:not(#wx):not(#gSpd):not(#gFuel){filter:contrast(1.12) saturate(1.15) brig
 <button id="pb" onclick="togglePause()" title="Pause (P)" aria-label="Pause">II</button>
 
 <div id="overlay"><div class="card" id="card"></div></div>
+<div id="drawer" role="dialog" aria-label="Settings">
+  <div class="dhead"><b>SETTINGS</b><button onclick="toggleSettings()" aria-label="close">✕</button></div>
+  <div id="drawerBody"></div>
+</div>
 <div id="rot">Phone ko sideways (landscape) mein ghumayein</div>
 
 <div id="flash"></div>
@@ -410,7 +415,7 @@ function buy(k){
   bank -= costOf(k); up[k]++; applyUpgrades(); save(); refreshCard();
 }
 const S = { P:900, KS:1000, CS:28, DAMPT:0.8, maxFuel:100 };
-function save(){ try { localStorage.setItem('dirtRush', JSON.stringify({ bank, best, ups: UPS, veh, sv, lifeCoins, unlocked, booster, bestDist, topScores, achDone, totalFlips, vibeOn, musicOn, missions, vcolor, vol: Math.round(masterVol * 100) })); } catch(e){} }
+function save(){ try { localStorage.setItem('dirtRush', JSON.stringify({ bank, best, ups: UPS, veh, sv, lifeCoins, unlocked, booster, bestDist, topScores, achDone, totalFlips, vibeOn, musicOn, missions, vcolor, vol: Math.round(masterVol * 100), gravityKey })); } catch(e){} }
 function load(){
   try {
     const d = JSON.parse(localStorage.getItem('dirtRush') || 'null');
@@ -428,6 +433,7 @@ function load(){
     if (d.missions) missions = d.missions;
     vcolor = d.vcolor || {};
     if (d.vol != null){ masterVol = d.vol / 100; prevVol = masterVol || 0.8; muted = masterVol === 0; }
+    if (d.gravityKey && PLANETS[d.gravityKey]) setGravity(d.gravityKey);
     if (d.unlocked) unlocked = Object.assign({ bike:true, auto:true, monster:true }, d.unlocked);
     if (!unlocked[veh]) veh = 'bike';
     else if (d.up) UPS.bike = d.up;
@@ -441,34 +447,34 @@ const CAR_BODY = [[-82,-4],[-86,-14],[-80,-24],[-58,-30],[-30,-40],[-16,-48],[8,
 const CAR_GLASS = [[-50,-31],[-28,-39],[-14,-43],[4,-46],[14,-40],[26,-31]];
 const CAR_WIN = [[CAR_GLASS, 0x263238], [R4(84,-20,88,-14), 0xffee58], [R4(-86,-20,-82,-14), 0xef5350], [R4(-90,-8,-84,-5), 0xbdbdbd]];
 const VEH = {
-  bike:    { label:'DIRT BIKE', icon:'🏍️', pw:1, ks:1, wr:13, rest:13, ax:30, comY:-8, head:-34, inert:600, leanA:16000, leanG:1600, kg:8000, exh:[-26,-13], body:[], win:[] },
-  car:     { label:'RALLY CAR', icon:'🚗', pw:0.8, ks:1.3, wr:15, rest:13, ax:55, comY:-14, head:-50, inert:1600, leanA:6000, leanG:700, kg:9000, exh:[-90,-6],
+  bike:    { label:'DIRT BIKE', icon:'🏍️', pw:1, ks:1, wr:13, rest:13, ax:30, comY:-8, head:-34, inert:600, leanA:40000, leanG:4000, kg:8000, exh:[-26,-13], body:[], win:[] },
+  car:     { label:'RALLY CAR', icon:'🚗', pw:0.8, ks:1.3, wr:15, rest:13, ax:55, comY:-14, head:-50, inert:1600, leanA:15000, leanG:1750, kg:9000, exh:[-90,-6],
     body:[[CAR_BODY, 0xd32f2f]], win:CAR_WIN },
-  bus:     { label:'CITY BUS', icon:'🚌', pw:0.65, ks:1.8, wr:17, rest:15, ax:88, comY:-24, head:-78, inert:4200, leanA:2500, leanG:350, kg:14000, exh:[-108,-72],
+  bus:     { label:'CITY BUS', icon:'🚌', pw:0.65, ks:1.8, wr:17, rest:15, ax:88, comY:-24, head:-78, inert:4200, leanA:6250, leanG:875, kg:14000, exh:[-108,-72],
     body:[[[[-112,-6],[-112,-54],[-106,-64],[-96,-68],[96,-68],[106,-64],[112,-54],[114,-30],[114,-6]], 0xffc107]],
     win:[...[[-100,-80],[-74,-54],[-48,-28],[-22,4],[10,30],[36,56],[62,82]].map(([a,b]) => [R4(a,-60,b,-38), 0x37474f]),
          [[[98,-60],[104,-58],[110,-48],[110,-38],[98,-38]], 0x263238], [R4(90,-34,100,-8), 0x37474f],
          [R4(-112,-16,114,-12), 0x212121], [R4(60,-66,98,-62), 0xff8f00], [R4(110,-22,114,-16), 0xffffff], [R4(-110,-66,-106,-72), 0x424242]] },
-  monster: { label:'MONSTER TRUCK', icon:'🚙', pw:1.0, ks:1.5, wr:24, rest:18, ax:62, comY:-22, head:-64, inert:2200, leanA:5000, leanG:900, kg:12000, exh:[-68,-80],
+  monster: { label:'MONSTER TRUCK', icon:'🚙', pw:1.0, ks:1.5, wr:24, rest:18, ax:62, comY:-22, head:-64, inert:2200, leanA:12500, leanG:2250, kg:12000, exh:[-68,-80],
     body:[[[[-80,-6],[-84,-20],[-70,-30],[-40,-30],[-28,-60],[-6,-68],[20,-66],[34,-54],[44,-36],[70,-30],[84,-18],[84,-6]], 0x43a047]],
     win:[[[[-26,-36],[-10,-58],[8,-58],[20,-44],[20,-36]], 0x263238], [R4(82,-20,86,-14), 0xffee58], [R4(-70,-60,-66,-80), 0x424242]] },
-  sports:  { label:'SPORTS CAR', icon:'🏎️', pw:1.4, ks:0.9, wr:12, rest:10, ax:42, comY:-6, head:-30, inert:700, leanA:18000, leanG:2000, kg:8000, exh:[-58,-6],
+  sports:  { label:'SPORTS CAR', icon:'🏎️', pw:1.4, ks:0.9, wr:12, rest:10, ax:42, comY:-6, head:-30, inert:700, leanA:45000, leanG:5000, kg:8000, exh:[-58,-6],
     body:[[[[-56,-4],[-56,-14],[-40,-18],[-20,-22],[-2,-30],[16,-30],[30,-22],[48,-16],[60,-12],[60,-4]], 0xf9a825]],
     win:[[[[-14,-24],[0,-29],[14,-27],[24,-21],[-6,-21]], 0x263238], [R4(-56,-30,-42,-28), 0x212121], [R4(56,-14,60,-10), 0xffffff], [R4(-58,-8,-54,-4), 0xbdbdbd]] },
-  pickup:  { label:'PICKUP', icon:'🛻', pw:0.95, ks:1.4, wr:15, rest:13, ax:56, comY:-16, head:-46, inert:1800, leanA:6500, leanG:800, kg:10000, exh:[-80,-10],
+  pickup:  { label:'PICKUP', icon:'🛻', pw:0.95, ks:1.4, wr:15, rest:13, ax:56, comY:-16, head:-46, inert:1800, leanA:16250, leanG:2000, kg:10000, exh:[-80,-10],
     body:[[[[-82,-6],[-82,-28],[-18,-28],[-18,-34],[2,-54],[24,-56],[34,-44],[46,-36],[66,-30],[72,-22],[72,-6]], 0x1e88e5]],
     win:[[[[-4,-36],[6,-49],[20,-49],[28,-40],[28,-36]], 0x263238], [R4(-78,-26,-22,-14), 0x5d4037], [R4(-84,-12,-80,-9), 0xbdbdbd]] },
-  auto:    { label:'AUTO RICKSHAW', icon:'🛺', pw:0.9, ks:1.2, wr:13, rest:12, ax:40, comY:-14, head:-64, inert:1100, leanA:9000, leanG:1000, kg:8000, exh:[-52,-8],
+  auto:    { label:'AUTO RICKSHAW', icon:'🛺', pw:0.9, ks:1.2, wr:13, rest:12, ax:40, comY:-14, head:-64, inert:1100, leanA:22500, leanG:2500, kg:8000, exh:[-52,-8],
     body:[[[[-52,-4],[-56,-18],[-50,-34],[-36,-50],[-18,-60],[4,-64],[22,-58],[34,-44],[42,-30],[44,-18],[40,-4]], 0xffc107]],
     win:[[[[-40,-14],[-38,-38],[-18,-52],[2,-56],[18,-50],[30,-36],[32,-14]], 0x1b1b1b],
          [[[-50,-34],[-36,-50],[-18,-60],[4,-64],[22,-58],[34,-44],[30,-42],[18,-52],[2,-57],[-18,-53],[-36,-40],[-46,-30]], 0x2e7d32],
          [R4(40,-22,44,-18), 0xffee58], [R4(-54,-9,-50,-6), 0xbdbdbd]] },
-  police:  { label:'POLICE CAR', icon:'🚓', pw:1.25, ks:1.2, wr:15, rest:13, ax:56, comY:-14, head:-50, inert:1500, leanA:7000, leanG:1000, kg:9000, exh:[-90,-6],
+  police:  { label:'POLICE CAR', icon:'🚓', pw:1.25, ks:1.2, wr:15, rest:13, ax:56, comY:-14, head:-50, inert:1500, leanA:17500, leanG:2500, kg:9000, exh:[-90,-6],
     body:[[CAR_BODY, 0xffffff]], win:[...CAR_WIN, [R4(-82,-16,86,-12), 0x1565c0], [R4(-10,-56,6,-50), 0xe53935], [R4(6,-56,22,-50), 0x1e88e5]] },
-  van:     { label:'DELIVERY VAN', icon:'🚐', pw:0.75, ks:1.6, wr:16, rest:14, ax:70, comY:-22, head:-62, inert:2800, leanA:3500, leanG:500, kg:11000, exh:[-102,-8],
+  van:     { label:'DELIVERY VAN', icon:'🚐', pw:0.75, ks:1.6, wr:16, rest:14, ax:70, comY:-22, head:-62, inert:2800, leanA:8750, leanG:1250, kg:11000, exh:[-102,-8],
     body:[[[[-102,-4],[-104,-60],[-96,-70],[-60,-72],[40,-72],[78,-66],[96,-48],[100,-30],[100,-4]], 0xeceff1]],
     win:[[[[80,-64],[92,-50],[94,-38],[80,-38]], 0x263238], [R4(-94,-58,-62,-50), 0x263238], [R4(-104,-30,100,-24), 0x1e88e5], [R4(96,-30,100,-22), 0xffee58], [R4(-104,-10,-100,-6), 0xbdbdbd]] },
-  tractor: { label:'TRACTOR', icon:'🚜', pw:0.6, ks:1.3, wr:22, rest:16, ax:36, comY:-20, head:-60, inert:1800, leanA:4000, leanG:400, kg:13000, exh:[-46,-90],
+  tractor: { label:'TRACTOR', icon:'🚜', pw:0.6, ks:1.3, wr:22, rest:16, ax:36, comY:-20, head:-60, inert:1800, leanA:10000, leanG:1000, kg:13000, exh:[-46,-90],
     body:[[[[-52,-6],[-52,-62],[-44,-68],[-6,-68],[-2,-46],[14,-34],[32,-32],[46,-22],[48,-6]], 0x43a047]],
     win:[[[[-44,-40],[-44,-60],[-30,-62],[-8,-62],[-4,-46],[-30,-40]], 0x263238], [R4(-48,-68,-44,-90), 0x424242]] },
 };
@@ -819,7 +825,6 @@ function menuExtrasHTML(){
   const head = `<div style="font-size:12px;line-height:1.6;text-align:left;margin:6px 0">${v.icon} ${v.label}: <span style="font-family:monospace">${st}</span> · BEST ${bestDist[veh] || 0} m</div>`;
   const ms = todayMissions().map(m => `${missions.done[m.id] ? '✓' : '•'} ${m.text} (+${m.reward})`).join('<br>');
   const missionBox = `<div style="font-size:12px;line-height:1.6;text-align:left;padding:8px;background:rgba(0,0,0,.25);border-radius:10px;margin:6px 0"><div style="color:#ffd54f">AAJ KE MISSION</div>${ms}</div>`;
-  if (!settingsOpen) return head + missionBox;
   const earned = ACHIEVEMENTS.filter(a => achDone[a.id]).map(a => '✓ ' + a.text);
   const top = onlineTop.length
     ? onlineTop.map((t, i) => `${i + 1}. ${t.score} · ${t.name} · ${t.vehicle}`).join('<br>')
@@ -827,22 +832,46 @@ function menuExtrasHTML(){
   const topNote = onlineNote ? `<div style="font-size:11px;opacity:.7">${onlineNote}</div>` : '';
   const colorPart = `<div style="margin-top:6px"><button class="sm" onclick="toggleColorPanel()">COLOR ${colorOpen ? '▾' : '▸'} · ${PALETTE.length} options</button></div>`
     + (colorOpen ? `<div><button class="sm" onclick="pickColor(-1)">ORIGINAL</button></div><div class="swatches">${swatchesHTML()}</div>` : '');
-  const panel = `<div style="font-size:12px;line-height:1.6;text-align:left;max-height:280px;overflow:auto;padding:8px;background:rgba(0,0,0,.25);border-radius:10px">
-    <div style="margin-bottom:6px">NAME: <input id="pname" maxlength="12" value="${playerName}" onchange="setName(this.value)" style="width:120px;font:inherit;padding:2px 4px;border-radius:6px;border:1px solid #666;background:#111;color:#fff"> <button class="sm" onclick="saveName(false)">SAVE</button> <button class="sm" onclick="saveName(true)">UPDATE</button></div>
-    <div style="font-size:11px;opacity:.8;margin-bottom:6px">${nameMsg || (savedName ? 'online naam: ' + savedName : 'naam save karoge tab online top 5 mein aayega')}</div>
-    <div style="color:#ffd54f">ACHIEVEMENTS</div>${earned.length ? earned.join('<br>') : 'Abhi koi achievement nahi mila'}
-    <div style="margin-top:6px;color:#ffd54f">${onlineTop.length || LB_URL ? 'TOP 5 · ONLINE' : 'TOP 5 · IS DEVICE PAR'}</div>${top}${topNote}
-    ${colorPart}
-    <div style="margin-top:8px"><button class="sm" onclick="toggleVibe()">VIBRATION: ${vibeOn ? 'ON' : 'OFF'}</button> <button class="sm" onclick="toggleMusic()">MUSIC: ${musicOn ? 'ON' : 'OFF'}</button></div>
-  </div>`;
-  return head + missionBox + panel;
+  const tabs = [['sound', 'SOUND'], ['ach', 'ACHIEVEMENTS'], ['grav', 'GRAVITY'], ['color', 'COLOR'], ['sign', 'SIGN IN'], ['top', 'TOP 5']];
+  if (!tabs.some(t => t[0] === settingsTab)) settingsTab = 'sound';
+  const tabBar = `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">${tabs.map(([k, label]) => `<button class="sm" onclick="setSettingsTab('${k}')" style="${k === settingsTab ? 'background:#ffd54f;color:#1a1200' : ''}">${label}</button>`).join('')}</div>`;
+  let body = '';
+  if (settingsTab === 'sound'){
+    body = `<div style="color:#ffd54f">SOUND</div>`
+      + `<div style="margin-top:8px"><button class="sm" onclick="toggleVibe()">VIBRATION: ${vibeOn ? 'ON' : 'OFF'}</button></div>`
+      + `<div style="margin-top:8px"><button class="sm" onclick="toggleMusic()">MUSIC: ${musicOn ? 'ON' : 'OFF'}</button></div>`;
+  } else if (settingsTab === 'ach'){
+    const doneCount = ACHIEVEMENTS.filter(a => achDone[a.id]).length;
+    body = `<div style="color:#ffd54f">ACHIEVEMENTS · ${doneCount} / ${ACHIEVEMENTS.length}</div>` + ACHIEVEMENTS.map(a => (achDone[a.id] ? '✓ ' : '🔒 ') + a.text).join('<br>');
+  } else if (settingsTab === 'grav'){
+    body = `<div style="margin-top:10px;color:#ffd54f">GRAVITY · DUNIYA (PLANET)</div><div style="font-size:12px;margin:4px 0">Ab: <b id="gravNow">${PLANETS[gravityKey].name} · ${PLANETS[gravityKey].g} m/s² · gaadi speed ${Math.round(gravSpeedOf(gravityKey) * 100)}%</b></div><input id="gSearch" placeholder="search karo: jupiter, moon, earth..." oninput="filterGrav(this.value)" style="width:100%;font:inherit;padding:4px 6px;border-radius:6px;border:1px solid #666;background:#111;color:#fff;box-sizing:border-box"><div id="gList" style="max-height:150px;overflow:auto;margin-top:6px;border:1px solid #333;border-radius:6px">${Object.keys(PLANETS).map(k => `<div class="gitem" data-k="${k}" data-n="${(PLANETS[k].name + ' ' + k).toLowerCase()}" onclick="pickGravity('${k}')" style="padding:5px 8px;cursor:pointer;font-size:13px;background:${k === gravityKey ? '#3a2a0a' : 'transparent'}">${PLANETS[k].name} · ${PLANETS[k].g} m/s² · speed ${Math.round(gravSpeedOf(k) * 100)}%</div>`).join('')}</div>`;
+  } else if (settingsTab === 'color'){
+    body = `${colorPart}`;
+  } else if (settingsTab === 'sign'){
+    body = `<div style="margin-bottom:6px">NAME: <input id="pname" maxlength="12" value="${playerName}" onchange="setName(this.value)" style="width:120px;font:inherit;padding:2px 4px;border-radius:6px;border:1px solid #666;background:#111;color:#fff"> <button class="sm" onclick="saveName(false)">SAVE</button> <button class="sm" onclick="saveName(true)">UPDATE</button></div>
+    <div style="font-size:11px;opacity:.8;margin-bottom:6px">${nameMsg || (savedName ? 'online naam: ' + savedName : 'naam save karoge tab online top 5 mein aayega')}</div>`;
+  } else {
+    body = `<div style="margin-top:6px;color:#ffd54f">${onlineTop.length || LB_URL ? 'TOP 5 · ONLINE' : 'TOP 5 · IS DEVICE PAR'}</div>${top}${topNote}`;
+  }
+  const panel = `<div style="font-size:12px;line-height:1.6;text-align:left;max-height:300px;overflow:auto;padding:8px;background:rgba(0,0,0,.25);border-radius:10px">${tabBar}${body}</div>`;
+  settingsPanelHTML = panel;
+  return head + missionBox;
 }
 function swatchesHTML(){
   const cur = vcolor[veh];
   return PALETTE.map((c, i) => `<span class="sw${cur === i ? ' on' : ''}" style="background:#${c.toString(16).padStart(6, '0')}" onclick="pickColor(${i})"></span>`).join('');
 }
 function toggleColorPanel(){ colorOpen = !colorOpen; refreshCard(); }
-function toggleSettings(){ settingsOpen = !settingsOpen; refreshCard(); if (settingsOpen) fetchTop(); }
+let settingsPanelHTML = '';
+let settingsTab = 'sound';
+function setSettingsTab(t){ settingsTab = t; refreshCard(); }
+function renderDrawer(){
+  const d = document.getElementById('drawer');
+  if (!d) return;
+  d.classList.toggle('open', settingsOpen);
+  if (settingsOpen) document.getElementById('drawerBody').innerHTML = settingsPanelHTML;
+}
+function toggleSettings(){ settingsOpen = !settingsOpen; refreshCard(); renderDrawer(); if (settingsOpen) fetchTop(); }
 function pickColor(i){
   if (i < 0) delete vcolor[veh]; else vcolor[veh] = i;
   applyUpgrades(); save(); refreshCard();
@@ -1090,16 +1119,52 @@ function slopeAt(x){ return (surfaceAt(x + 4) - surfaceAt(x - 4)) / 8; }
 function hzAt(x){ for (const z of zones) if (x >= z.x0 && x <= z.x1) return z.t; return null; }
 
 /* ---------- Bike physics ---------- */
-let G = 900, MASS = 1, INERT = 600, WR = 13, REST = 13, KG = 8000, CG = 70;
+let G = 900, MASS = 1, INERT = 600, WR = 13, REST = 13, KG = 8000, CG = 70;   // G is set from the chosen planet (Earth = 900)
+const PLANETS = {
+  earth:   { name: 'EARTH',   g: 9.81 },
+  mars:    { name: 'MARS',    g: 3.71 },
+  moon:    { name: 'MOON',    g: 1.62 },
+  venus:   { name: 'VENUS',   g: 8.87 },
+  neptune: { name: 'NEPTUNE', g: 11.15 },
+  jupiter: { name: 'JUPITER', g: 24.79 },
+  sun:     { name: 'SUN',     g: 274 },
+  mercury: { name: 'MERCURY', g: 3.7 },
+  uranus:  { name: 'URANUS',  g: 8.69 },
+  saturn:  { name: 'SATURN',  g: 10.44 },
+  pluto:   { name: 'PLUTO (dwarf)', g: 0.62 }
+};
+let gravityKey = 'earth';
+let GRAV_SPEED = 1;   // vehicle speed multiplier for the chosen world
+function gravSpeedOf(k){ const g = PLANETS[k].g; return g > 9.81 ? Math.max(0.3, 9.81 / g) : 1; }
+function setGravity(k){
+  if (!PLANETS[k]) return;
+  gravityKey = k;
+  G = 900 * PLANETS[k].g / 9.81;   // same bike, heavier or lighter world
+  GRAV_SPEED = gravSpeedOf(k);     // heavier than Earth: the vehicle is slower
+  save();
+  if (typeof refreshCard === 'function') refreshCard();
+}
+function pickGravity(k){
+  if (!PLANETS[k]) return;
+  gravityKey = k; G = 900 * PLANETS[k].g / 9.81; GRAV_SPEED = gravSpeedOf(k);
+  save();
+  const now = document.getElementById('gravNow');
+  if (now) now.textContent = PLANETS[k].name + ' · ' + PLANETS[k].g + ' m/s² · gaadi speed ' + Math.round(GRAV_SPEED * 100) + '%';
+  document.querySelectorAll('#gList .gitem').forEach(el => { el.style.background = el.dataset.k === k ? '#3a2a0a' : 'transparent'; });
+}
+function filterGrav(q){
+  q = String(q || '').trim().toLowerCase();
+  document.querySelectorAll('#gList .gitem').forEach(el => { el.style.display = (!q || el.dataset.n.includes(q)) ? '' : 'none'; });
+}
 const ANCH = { r:{x:-30,y:6}, f:{x:30,y:6} };
 const COM = { x:0, y:-8 }, HEAD = { x:-3, y:-34 }, SEAT = { x:-8, y:-14 }, BAR = { x:22, y:-20 };
-let VMAX = 640, VREV = 160, BRAKE = 1100, LEAN_AIR = 16000, LEAN_GND = 1600, ALIGN_K = 1400;
+let VMAX = 640, VREV = 160, BRAKE = 1100, LEAN_AIR = 40000, LEAN_GND = 4000, ALIGN_K = 1400;
 const wrapA = x => ((x + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
 const mixHex = (a, c, t) => new THREE.Color(hexOf(a)).lerp(new THREE.Color(hexOf(c)), t).getHex();
 const rot = (p, a) => { const c = Math.cos(a), s = Math.sin(a); return { x: p.x * c - p.y * s, y: p.x * s + p.y * c }; };
 
 let state = 'menu', best = 0, sacc = 0, graceT = 0, hitstop = 0, shake = 0, camZoom = 1, maxVy = 0, lastWhy = '';
-let dust = [], B, wheels, fuel, coins, flipPts, airPts, airT, airRot, wasAir, stallT, camX, camY, dist, scoreVal;
+let dust = [], B, wheels, fuel, coins = 0, flipPts = 0, airPts = 0, airT, airRot, wasAir, stallT, camX, camY, dist = 0, scoreVal = 0;
 
 function initBike(x = 120){
   B = { x, y:0, vx:0, vy:0, a:0, w:0 };
@@ -1125,7 +1190,7 @@ function sub(dt, gasOn, brkOn, leanT){
     else if (sp < -5) Dr = BRAKE;                                  // braking while rolling backward (it used to push further back)
     else Dr = -S.P * 0.5 * Math.max(0, 1 - Math.abs(sp) / VREV);   // stopped: slow reverse crawl
   }
-  else if (gasOn) Dr = S.P * Math.max(0, 1 - sp / (VMAX * (VEH[veh].vx || 1))) * (hzC === 'q' ? 0.45 : 1) * (fuel < 10 && Math.sin(performance.now() * 0.04) > 0.3 ? 0.4 : 1);
+  else if (gasOn) Dr = S.P * GRAV_SPEED * Math.max(0, 1 - sp / (VMAX * (VEH[veh].vx || 1) * GRAV_SPEED)) * (hzC === 'q' ? 0.45 : 1) * (fuel < 10 && Math.sin(performance.now() * 0.04) > 0.3 ? 0.4 : 1);
   else Dr = -1.5 * sp - 40 * Math.max(-1, Math.min(1, sp / 8));   // no gas: rolling drag brings the bike to a stop
 
   for (const k of ['r','f']){
@@ -1483,7 +1548,7 @@ function showOver(){
     <p><button class="sm" onclick="goMenu()">MENU</button></p>
     <p style="font-size:12px;opacity:.6">Enter / Space to restart</p>`);
 }
-function refreshCard(){ if (state === 'menu') showMenu(); else if (state === 'over') showOver(); }
+function refreshCard(){ if (state === 'menu') showMenu(); else if (state === 'over') showOver(); if (settingsOpen) renderDrawer(); }
 function die(why){
   if (state === 'dying' || state === 'over') return;
   if (why !== 'CRASHED!'){ finishDie(why); return; }   // only a flip-over blasts the vehicle
@@ -1596,7 +1661,8 @@ function makeTree(k){
   add(new THREE.ConeGeometry(24, 46, 8), tone, 26);               // lower tier
   add(new THREE.ConeGeometry(18, 40, 8), tone, 52);               // middle tier
   add(new THREE.ConeGeometry(11, 32, 8), tone, 74);               // top tier
-  g.scale.setScalar(0.8 + ((k * 37) % 10) / 25);                  // varied sizes so the row does not look copied
+  const sc = 0.8 + ((k * 37) % 10) / 25;                           // varied sizes so the row does not look copied
+  g.scale.set(sc, sc * 2.1, sc);                                  // taller: the trunk reaches the ground
   return g;
 }
 function buildBg(bi){
@@ -1622,7 +1688,7 @@ function buildBg(bi){
   if (b.trees){
     for (let k = 0; k < 40; k++){
       const t = makeTree(k);
-      t.position.set(0, -300, -300);
+      t.position.set(0, -400, -300);   // trunk base sits on the ground line
       trees.push(t); bg.push(t);
     }
   }
@@ -2213,8 +2279,8 @@ function render(now){
   midMesh.position.x = camX * 0.8;
   nearMesh.position.x = camX * 0.7;
   for (let k = 0; k < trees.length; k++){
-    const i = Math.floor(camX * 0.6 / 90) - 8 + k;
-    trees[k].position.x = i * 90 + camX * 0.4;
+    const i = Math.floor(camX * 0.08 / 90) - 8 + k;
+    trees[k].position.x = i * 90 + camX * 0.92;
     trees[k].visible = !!BIOMES[curBi].trees;
   }
   if (!clouds.length) buildClouds();
@@ -2274,7 +2340,6 @@ addEventListener('resize', () => { if (state === 'play' && innerHeight > innerWi
 requestAnimationFrame(frame);
 </script>
 <script>
-  // any uncaught problem shows a clear card instead of a frozen screen (shown once)
   let fatalShown = false;
   function showFatal(){ if (fatalShown) return; fatalShown = true; const f = document.getElementById('fatal'); if (f) f.style.display = 'flex'; }
   window.addEventListener('error', showFatal);
