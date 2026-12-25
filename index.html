@@ -252,6 +252,8 @@ const held = {
   back:  () => keys.KeyS || keys.ArrowDown  || touch.back
 };
 addEventListener('keydown', e => {
+  // typing in the name box or the planet search: the game's shortcuts stay off, so letters and spaces go into the box
+  if (e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
   if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault();
   keys[e.code] = true;
   if (e.code === 'KeyM' && !e.repeat) toggleSound();
@@ -871,7 +873,28 @@ function renderDrawer(){
   d.classList.toggle('open', settingsOpen);
   if (settingsOpen) document.getElementById('drawerBody').innerHTML = settingsPanelHTML;
 }
-function toggleSettings(){ settingsOpen = !settingsOpen; refreshCard(); renderDrawer(); if (settingsOpen) fetchTop(); }
+// settings sidebar: closes by itself 3 seconds after the last use (tap, key, scroll or typing inside it), with the same dust as the sound panel
+let drawerTimer = 0;
+function kickDrawerTimer(){
+  clearTimeout(drawerTimer);
+  if (settingsOpen) drawerTimer = setTimeout(autoCloseSettings, 3000);
+}
+function autoCloseSettings(){
+  if (!settingsOpen) return;
+  const d = document.getElementById('drawer');
+  if (d) dustAway(d.getBoundingClientRect());
+  toggleSettings();
+}
+function toggleSettings(){
+  settingsOpen = !settingsOpen; refreshCard(); renderDrawer();
+  if (settingsOpen){ fetchTop(); kickDrawerTimer(); } else clearTimeout(drawerTimer);
+}
+{
+  // any use of the sidebar restarts the 3 second timer
+  const drawerEl = document.getElementById('drawer');
+  for (const ev of ['pointerdown', 'pointermove', 'keydown', 'input', 'change', 'wheel', 'touchstart', 'scroll'])
+    drawerEl.addEventListener(ev, kickDrawerTimer, { capture: true, passive: true });
+}
 function pickColor(i){
   if (i < 0) delete vcolor[veh]; else vcolor[veh] = i;
   applyUpgrades(); save(); refreshCard();
