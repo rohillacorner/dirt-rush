@@ -17,6 +17,41 @@
   #fatal .box{max-width:360px}
   #fatal h2{margin:0 0 8px;color:#ffb300}
   #fatal button{margin-top:14px;font:800 16px system-ui,sans-serif;padding:12px 24px;border:0;border-radius:12px;background:#ffb300;color:#111;cursor:pointer}
+
+/* phones: scale the interface down so it looks normal on a small screen */
+@media (pointer:coarse){
+  #hud{zoom:.72}
+  #pb{zoom:.8}
+  .gauge{width:84px;height:84px;top:46px}
+  #gSpd{right:10px}
+  #gFuel{right:102px}
+  #gear{width:34px;height:34px;font-size:16px}
+  #snd{width:32px;height:32px;font-size:14px}
+  #status{font-size:12px;top:112px}
+  #toast{font-size:18px}
+  .pedal{width:84px;height:56px;font-size:11px}
+  .pedal.gas{width:100px;height:66px}
+  #touch{padding:0 10px 8px}
+  .card{zoom:.8;padding:16px 20px;max-width:440px}
+  .card h1{font-size:30px!important}
+  #fatal .box{zoom:.85}
+}
+
+/* small phone in landscape: a second, smaller step so the gauges and pedals fit the screen */
+@media (pointer:coarse) and (max-height:500px){
+  #hud{zoom:.6}
+  #hud .stat{font-size:20px!important}
+  .gauge{width:70px!important;height:70px!important;top:40px!important}
+  #gSpd{right:8px!important}
+  #gFuel{right:84px!important}
+  #gear{width:30px;height:30px;font-size:14px;top:8px}
+  #snd{width:28px;height:28px;font-size:12px;top:8px}
+  #pb{width:36px;height:36px;top:8px}
+  #status{top:96px;font-size:11px}
+  .pedal{width:72px;height:48px;font-size:10px;border-radius:14px}
+  .pedal.gas{width:88px;height:56px}
+  #touch{bottom:4px;padding:0 8px 4px}
+}
 </style>
 <script>/* Three.js r128 (MIT licence), built in so the game works offline */
 /**
